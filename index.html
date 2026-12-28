@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kralj Auto – autóbérlés</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--ink:#1a1a1a;--mute:#767676;--line:#e6e6e8;--soft:#f0f0f2;--acc:#ff5a1f;--ok:#0d7a47;--bad:#c4271d}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0b0c;--card:#161617;--ink:#f1f1f1;--mute:#8d8d8d;--line:#262628;--soft:#1f1f21;--ok:#4ade80;--bad:#ff7a70}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}
+header{text-align:center;padding:34px 0 24px}header h1{margin:0;font-size:clamp(1.8rem,6vw,2.8rem);letter-spacing:-.04em}header h1 em{font-style:normal;color:var(--acc)}header p{color:var(--mute);margin:6px 0 0}
+.logo{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.2em}
+.facts,.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}.facts span,.mem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;color:var(--mute);font-size:.8rem}.facts b{display:block;font-size:1.3rem;color:var(--ink)}
+h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:34px 0 12px}
+.tools{display:flex;gap:8px;margin-bottom:16px}input,select,button{font:inherit;color:var(--ink)}input,select{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}select{flex:0 0 auto}
+button{cursor:pointer;border:0;border-radius:99px;padding:11px 18px;font-weight:600;background:var(--soft)}button.main{background:var(--acc);color:#fff}
+.ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ad{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;font-weight:400}.ad:hover{border-color:var(--mute)}
+.shot{position:relative;height:170px;display:grid;place-items:center;background:radial-gradient(60% 70% at 50% 30%,#3a3a3a,#111)}.shot img{width:92%;height:150px;object-fit:contain;filter:drop-shadow(0 12px 8px #000c)}
+.rib{position:absolute;left:12px;top:12px;background:var(--ok);color:#fff;border-radius:6px;font-size:.68rem;font-weight:700;padding:4px 10px;text-transform:uppercase;letter-spacing:.08em}.rib.busy{background:var(--acc)}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.name{font-size:1.2rem;font-weight:700}.lvl{background:var(--ink);color:var(--bg);border-radius:5px;padding:1px 7px;font-size:.8rem;margin-left:6px}
+.plate{display:inline-block;background:#fff;color:#14161a;border:1px solid #bbb;border-radius:6px;padding:0 10px;font-weight:700;font-size:1.1rem;letter-spacing:.06em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags b{font-size:.74rem;font-weight:500;background:var(--soft);border-radius:99px;padding:3px 10px}
+.price{margin-top:auto;font-size:1.6rem;font-weight:700;letter-spacing:-.03em}.price small{display:block;font-size:.78rem;font-weight:400;color:var(--mute);letter-spacing:0}
+dialog{width:min(860px,96vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
+dialog .shot{height:240px}dialog .shot img{height:220px}.x{position:absolute;right:12px;top:12px;z-index:2;background:#000b;color:#fff}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px 10px;margin:12px 16px}.sec h3{margin:8px 0;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem}.kv:last-child{border:0}.kv span{color:var(--mute)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}.book p{grid-column:1/-1;margin:0;font-size:.85rem}.book label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mute);gap:4px}
+.buy{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:14px 16px 6px}.buy p{grid-column:1/-1;text-align:center;color:var(--mute);margin:0}
+.mem{display:flex;gap:12px;align-items:center;text-align:left}.mem img,.mem .noimg{width:60px;height:60px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:1.4rem;color:var(--ink)}.mem b{color:var(--ink);font-size:1rem;display:block}.mem em{font-style:normal;background:var(--acc);color:#fff;border-radius:4px;padding:1px 8px;font-size:.7rem;font-weight:700}
+.dep{color:var(--acc);font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}footer{text-align:center;color:var(--mute);margin-top:40px;font-size:.85rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 6px}.how span{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:600}.how i{font-style:normal;flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:.8rem}
+.contact{margin-top:14px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:18px}.contact h2{margin:0 0 12px}.contact div{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.contact span{background:var(--soft);border-radius:12px;padding:12px 14px}.contact small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.mini span{background:var(--soft);border-radius:10px;padding:7px 10px}.mini small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}.mini b{font-size:.95rem}
+footer b{color:var(--ink);font-size:1.1rem}
+@media(max-width:600px){.how{gap:8px}.how span{flex-direction:column;padding:12px 4px;font-size:.72rem;gap:6px;text-align:center;line-height:1.25}.facts{gap:8px}.facts span{padding:10px 4px}}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);animation:bye .5s 1.5s forwards}#splash::before{content:"";position:absolute;width:min(70vw,520px);height:min(70vw,520px);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 28%,transparent),transparent 65%);animation:glow2 2s ease-out both}
+#splash .logo{width:92px;height:92px;margin:0;position:relative;animation:spin3 .9s cubic-bezier(.2,.9,.3,1.2) both}#splash .n{position:relative;margin-top:22px;font-size:clamp(2rem,8vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;animation:rise .7s .25s both}#splash .n em{font-style:normal;color:var(--acc)}
+#splash .bar{position:relative;margin-top:30px;width:min(220px,50vw);height:3px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}#splash .bar i{display:block;height:100%;background:var(--acc);animation:fillbar 1s .5s cubic-bezier(.5,0,.2,1) both}
+@keyframes bye{to{opacity:0;visibility:hidden}}@keyframes spin3{from{opacity:0;transform:scale(.4) rotate(-25deg)}}@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes fillbar{from{width:0}to{width:100%}}@keyframes glow2{from{opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){#splash,#splash *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><svg class="logo" viewBox="0 0 64 64"><path d="M32 3 57 11v21c0 15-10 24-25 29C17 56 7 47 7 32V11z" fill="currentColor" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/><path d="M17 25l3-12 7 7 5-10 5 10 7-7 3 12z" fill="var(--acc)"/><path d="M21 29h7v10l9-10h9L36.500 40 47 53H38L28 42v11h-7z" fill="var(--bg)"/></svg><div class="n">Kralj <em>Auto</em></div><div class="bar"><i></i></div></div>
+<main>
+<header>
+<h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 11v21c0 15-10 24-25 29C17 56 7 47 7 32V11z" fill="currentColor" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/><path d="M17 25l3-12 7 7 5-10 5 10 7-7 3 12z" fill="var(--acc)"/><path d="M21 29h7v10l9-10h9L36.500 40 47 53H38L28 42v11h-7z" fill="var(--bg)"/></svg>Kralj <em>Auto</em></h1>
+<p>Prémium autók bérlésre SeeRPG-n</p>
+</header>
+<div class="facts" id="facts"></div>
+<div class="how"><span><i>1</i>Válassz autót</span><span><i>2</i>Add meg az időpontot</span><span><i>3</i>Küldd el az üzenetet</span></div>
+<section class="contact"><h2>Itt találsz meg minket</h2><div><span><small>Telephely</small><b>-</b></span></div></section>
+<h2>Kínálatunk</h2>
+<div class="tools"><input id="q" placeholder="Keresés típusra vagy rendszámra" aria-label="Keresés"><select id="so" aria-label="Rendezés"><option value="">Ajánlott</option><option value="a">Legolcsóbb elöl</option><option value="d">Legdrágább elöl</option></select></div>
+<div class="ads" id="ads"></div>
+<div id="teamBox"></div>
+<footer><b>Kralj Auto</b><br>Prémium autóbérlés SeeRPG-n</footer>
+</main>
+<dialog id="dlg" aria-label="Autó részletei"></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
+const dot=n=>Math.abs(n)<10000?String(n):String(n).replace(/\B(?=(\d{3})+$)/g,'.'),money=n=>dot(Math.round(+n||0))+' Ft';
+const NAMES={tm:'Motor',tf:'Fék',tv:'Váltó',tt:'Turbo',te:'ECU',tg:'Gumi',ts:'Súlycsökkentés',tr:'Futómű'};
+const EXTRA={camber:'Kerék dőlésszög',track:'Kerék nyomtáv',turn:'Fordulókör',horn:'Egyedi duda',bf:'Backfire',bulb:'Izzók',height:'Hasmagasság',drive:'Meghajtás',tint:'Üveg fólia',radar:'Traffipax radar',neon:'Neon elrendezés'};
+const pic=c=>/^data:image\/(jpeg|webp|png);base64,[\w+\/=]+$/.test(c.img||'')?`<img src="${c.img}" alt="${esc(c.name)}">`:'';
+const tuned=c=>Object.keys(NAMES).filter(k=>c[k]&&!['gyári','nincs',''].includes(c[k]));
+const lvl=c=>c.lvl?`<span class="lvl">▲ ${esc(c.lvl)}</span>`:'';
+let cars=[],team=[],sq='',so='';
+const today=()=>new Date().toLocaleDateString('sv');
+function paint(){const l=cars.filter(c=>(c.name+' '+(c.plate||'')).toLowerCase().includes(sq.toLowerCase()));if(so)l.sort((a,b)=>(so=='a'?1:-1)*(a.rent-b.rent));
+ $('ads').innerHTML=l.map(c=>`<button class="ad" data-i="${cars.indexOf(c)}"><span class="shot"><em class="rib${c.busy?' busy':''}">${c.busy?'Foglalt: '+esc(c.busy)+'-ig':'Bérelhető'}</em>${pic(c)}</span><span class="body"><span class="name">${esc(c.name)}${lvl(c)}</span>${c.plate?`<span><span class="plate">${esc(c.plate)}</span></span>`:''}<span class="mini">${[['Kaszni',c.body,'%'],['Motor',c.eng,'%'],['Futott',c.km,' km']].map(m=>`<span><small>${m[0]}</small><b>${m[1]?esc(m[1])+m[2]:'–'}</b></span>`).join('')}</span><span class="tags">${tuned(c).slice(0,3).map(k=>`<b>${NAMES[k]}: ${esc(c[k])}</b>`).join('')||'<b>Gyári teljesítmény</b>'}</span><span class="price">${money(c.rent)} / nap<small class="dep">Kaució: ${money(c.dep)}</small></span></span></button>`).join('')||'<p>Nincs ilyen autó.</p>'}
+function detail(c){const d=$('dlg'),who=c.name+(c.plate?' ('+c.plate+')':''),sec=(t,rows)=>`<div class="sec"><h3>${t}</h3>${rows.map(r=>`<div class="kv"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>`;
+ const opt=String(c.opt||'').split(/,\s*/).filter(Boolean);
+ d.innerHTML=`<button class="x" id="sx" aria-label="Bezárás">✕</button><div class="shot">${pic(c)}</div><div style="padding:16px"><h2 style="margin:0;font-size:1.5rem;text-transform:none;letter-spacing:-.02em;color:var(--ink)">${esc(c.name)}${lvl(c)}</h2>${c.plate?`<span class="plate">${esc(c.plate)}</span>`:''}<div class="price">${money(c.rent)} / nap<small class="dep">Kaució: ${money(c.dep)}</small></div></div>
+ ${sec('Állapot',[['Kilométer',c.km?c.km+' km':'–'],['Kasztni',c.body?c.body+'%':'–'],['Motor',c.eng?c.eng+'%':'–']])}
+ ${sec('Teljesítmény tuning',Object.keys(NAMES).map(k=>[NAMES[k],c[k]||'gyári']))}
+ ${sec('Extrák',Object.keys(EXTRA).map(k=>[EXTRA[k],c[k]||'nincs']))}
+ ${opt.length?`<div class="sec"><h3>Optikai tuningok</h3><div class="tags">${opt.map(o=>`<b>${esc(o)}</b>`).join('')}</div></div>`:''}
+ <div class="book"><label>Mikortól<input type="date" id="bs" value="${today()}" min="${today()}"></label><label>Hány napra<input type="number" id="bn" min="1" max="60" value="1"></label><p id="bk2" role="status"></p></div>
+ <div class="buy"><button data-m="1">Érdekel</button><button class="main" data-m="2">Kibérelném</button><p id="so_" role="status"></p></div>`;
+ const chk=()=>{const st=$('bs').value,n=Math.max(1,+$('bn').value||1),en=new Date(Date.parse(st)+n*864e5).toISOString().slice(0,10),hit=(c.res||[]).filter(([a,b])=>st<b&&en>a);
+  $('bk2').innerHTML=(c.res&&c.res.length?'Foglalt: '+c.res.map(([a,b])=>esc(a)+' – '+esc(b)).join(', ')+'<br>':'')+(hit.length?'<b class="bad">Ebben az időszakban foglalt, kérdezz rá.</b>':'<b class="ok">Szabad ebben az időszakban.</b> Becsült díj: '+money(c.rent*n))};
+ d.oninput=chk;chk();d.showModal();d.scrollTop=0;
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='sx')return d.close();
+  const n=Math.max(1,+$('bn').value||1),t=b.dataset.m=='1'?'Szia! Érdekel: '+who+'. Meg tudnám nézni?':'Szia! Kibérelném: '+who+', '+$('bs').value+'-tól '+n+' napra. Napi díj: '+money(c.rent)+', becsült összeg: '+money(c.rent*n)+', kaució: '+money(c.dep)+'. Jó lesz?';
+  const say=m=>{$('so_').textContent=m+' „'+t+'”'},fail=()=>say('Másold ki és küldd el a bérbeadónak:');
+  try{navigator.clipboard.writeText(t).then(()=>say('Kimásolva, küldd el a bérbeadónak:'),fail)}catch(err){fail()}}}
+setTimeout(()=>{const sp=$('splash');sp&&sp.remove()},2100);
+fetch('cars.json',{cache:'no-store'}).then(r=>r.json()).then(all=>{all=(Array.isArray(all)?all:[]).filter(x=>x&&typeof x=='object').map(x=>({...x,res:Array.isArray(x.res)?x.res.filter(r=>Array.isArray(r)&&r.length==2):[]}));cars=all.filter(x=>!x.member);team=all.filter(x=>x.member);
+ $('facts').innerHTML=`<span><b>${cars.length}</b>autó</span><span><b>${cars.length?money(Math.min(...cars.map(c=>c.rent))):'–'}</b>bérlés naptól</span><span><b>${cars.length?money(Math.min(...cars.map(c=>c.dep))):'–'}</b>kaució naptól</span>`;
+ paint();$('ads').onclick=e=>{const a=e.target.closest('[data-i]');if(a)detail(cars[a.dataset.i])};
+ $('teamBox').innerHTML=team.length?`<h2>Csapatunk</h2><div class="team">${team.map(m=>`<div class="mem">${pic(m)||`<span class="noimg">${esc(String(m.name)[0])}</span>`}<div><b>${esc(m.name)}</b><em>${esc(m.rank||'Tag')}</em><br>${esc(m.tel||'–')}${m.sc?'<br>SeeCord: <b style="display:inline">'+esc(m.sc)+'</b>':''}</div></div>`).join('')}</div>`:''
+}).catch(()=>{$('ads').innerHTML='<p>A kínálat most nem tölthető be. Próbáld újra később.</p>'});
+$('q').oninput=e=>{sq=e.target.value;paint()};$('so').onchange=e=>{so=e.target.value;paint()};
+</script>
+</body>
+</html>
